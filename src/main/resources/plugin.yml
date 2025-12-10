@@ -1,0 +1,13 @@
+name: FallenKingdom
+version: 0.0.1
+main: fr.herethon.fk.core.FKPlugin
+api-version: 1.21
+author: Herethon
+commands:
+  fkteam:
+    description: Manage teams
+    usage: /fkteam <create|delete|list>
+permissions:
+  fkteam.use:
+    description: Allows using the /fkteam command
+    default: op

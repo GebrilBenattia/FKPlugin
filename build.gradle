@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+}
+
+group = 'fr.herethon.fk'
+version = '0.0.1-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "PaperMC"
+        url = "https://repo.papermc.io/repository/maven-public/"
+    }
+    maven {
+        name = "sonatype-snapshots"
+        url = uri("https://oss.sonatype.org/content/repositories/snapshots/")
+    }
+    maven {
+        name = "Kyori"
+        url = "https://repo.kyori.net/repository/maven-public/"
+    }
+}
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(22)
+    }
+}
+
+tasks.jar {
+    archiveBaseName.set('FallenKingdom')
+    archiveVersion.set(version)
+    destinationDirectory.set(file("$buildDir/libs"))
+}
+
+// This task copies the JAR to your server's plugins folder
+tasks.register("copyToServer", Copy) {
+    dependsOn(tasks.jar)
+    from(tasks.jar.archiveFile)  // just use archiveFile without .get()
+    into("C:/Users/MrHer/Documents/Programming/Minecraft/Server 1.21/plugins")
+    rename { "FallenKingdom.jar" }
+}
+
+// Automatically run copyToServer after build
+tasks.build {
+    finalizedBy("copyToServer")
+}
